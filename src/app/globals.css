@@ -512,8 +512,8 @@ canvas {
 
 .hero-section::before {
   background:
-    radial-gradient(ellipse at 50% 34%, rgb(245 241 235 / 0.98) 0%, rgb(245 241 235 / 0.8) 32%, transparent 67%),
-    linear-gradient(180deg, rgb(245 241 235 / 0.82) 0%, rgb(245 241 235 / 0.26) 64%, rgb(41 44 39 / 0.24) 100%);
+    radial-gradient(ellipse at 50% 52%, rgb(236 222 204 / 0.72), rgb(236 222 204 / 0.46) 34%, transparent 72%),
+    linear-gradient(180deg, rgb(236 222 204 / 0.32), transparent 62%, rgb(41 44 39 / 0.24));
 }
 
 .hero-section::after {
@@ -591,7 +591,7 @@ canvas {
 .hero-intro {
   max-width: 57ch;
   margin: 1.55rem auto 0;
-  color: var(--muted);
+  color: var(--ink);
   font-size: clamp(0.92rem, 1.1vw, 1.02rem);
   line-height: 1.75;
 }
@@ -2126,9 +2126,17 @@ canvas {
   }
 
   .hero-section {
-    min-height: 100svh;
+    min-height: auto;
+    flex-direction: column;
     align-items: center;
-    padding-block: 6rem 2.5rem;
+    gap: 2rem;
+    padding-block: 6rem 0;
+    background: var(--page);
+  }
+
+  .hero-section::before,
+  .hero-section::after {
+    display: none;
   }
 
   .hero-grid {
@@ -2136,7 +2144,7 @@ canvas {
   }
 
   .hero-copy {
-    padding-top: 3rem;
+    padding-top: 0;
   }
 
   .hero-copy h1 {
@@ -2145,11 +2153,9 @@ canvas {
   }
 
   .hero-visual {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    transform: none;
+    position: relative;
+    order: 1;
+    aspect-ratio: 16 / 9;
   }
 
   .hero-visual__frame {
@@ -2327,10 +2333,6 @@ canvas {
 
   .wordmark small {
     display: none;
-  }
-
-  .hero-section {
-    min-height: 100svh;
   }
 
   .hero-copy h1 {

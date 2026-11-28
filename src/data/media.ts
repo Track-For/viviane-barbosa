@@ -1,9 +1,8 @@
 export const media = {
   hero: {
-    src: "/images/sessao-acolhimento-mar-paleta.webp",
-    blurDataURL:
-      "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoYABIAPt1iqk+opSOiKAqpEBuJQBadAeyGr1IRy97hQdFyWucuAAD+65iubPPzu1edR0CsuAmkUoix2via4lPbp0unzdqvNE88/aX6Au3rO9hp2vOCqBa4Rr2CIJKq+a64qHbTGZhMJVGwBuJq6nDEZg/0sUN84caHN17Ygd7/4Wl+Q3KjyjDp0DO8CR4/rlDz616KmeaPEnfIDmmSgAAA=",
-    alt: "Sala com poltronas, móveis de madeira e tapete em tom terracota",
+    src: "/images/consultorio-duas-poltronas.webp",
+    blurDataURL: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoMAAcAAUAmJagCdLoAAzkZlvuigAD+9McQJTHyTPT84VWINC+xOvk95YGs0/XZ01HR02MPajkD9rV9YlWjz/oRcPYtG9/r8EHME0qCYiLAAA==",
+    alt: "Duas poltronas voltadas uma para a outra, com uma mesa entre elas, em um consultório de psicologia.",
     replacement: "[VÍDEO 01] ou imagem principal aprovada",
   },
   portrait: {
