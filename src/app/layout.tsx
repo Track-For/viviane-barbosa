@@ -56,13 +56,9 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: "/" }],
   creator: siteConfig.name,
   publisher: siteConfig.alternateName,
-  category: "Saúde mental e desenvolvimento profissional",
-  keywords: [...siteConfig.keywords],
+  category: "Psicologia e saúde mental",
   alternates: {
     canonical: "/",
-    languages: {
-      "pt-BR": "/",
-    },
   },
   formatDetection: {
     address: false,
@@ -84,16 +80,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   robots: {
-    index: true,
+    index: process.env.VERCEL_ENV !== "preview",
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    "max-image-preview": "large",
   },
   ...(process.env.GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }

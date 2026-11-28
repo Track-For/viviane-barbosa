@@ -18,7 +18,7 @@ export function getHomeStructuredData() {
     "@id": `${siteUrl}/#viviane-barbosa`,
     name: professionalName,
     alternateName: profile.displayName,
-    url: homeUrl,
+    url: getAbsoluteUrl("/#sobre"),
     image: {
       "@type": "ImageObject",
       url: getAbsoluteUrl(media.portrait.src),
@@ -33,7 +33,7 @@ export function getHomeStructuredData() {
       "Saúde emocional de brasileiros no exterior",
       "Solidão e adaptação cultural",
       "Crises de ansiedade",
-      "Burnout",
+      "Pertencimento e rede de apoio no exterior",
     ],
     hasOccupation: {
       "@type": "Occupation",
@@ -71,17 +71,17 @@ export function getHomeStructuredData() {
     "@id": `${siteUrl}/#psicoterapia-online`,
     name: "Psicoterapia online em português para brasileiros no exterior",
     serviceType: "Psicoterapia online",
-    description:
-      "Acompanhamento psicológico em português para brasileiros que vivem fora do país e enfrentam solidão, ansiedade, dificuldade de pertencimento, exaustão ou burnout.",
-    provider: { "@id": `${siteUrl}/#organization` },
+    description: siteConfig.description,
+    url: getAbsoluteUrl("/#atendimento"),
+    provider: { "@id": `${siteUrl}/#viviane-barbosa` },
     areaServed: "Internacional",
     audience: {
       "@type": "Audience",
-      audienceType: "Brasileiros adultos que vivem no exterior",
+      audienceType: "Brasileiros que vivem no exterior",
     },
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: `${homeUrl}#contato`,
+      serviceUrl: getAbsoluteUrl("/#contato"),
       availableLanguage: {
         "@type": "Language",
         name: "Português do Brasil",

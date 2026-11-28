@@ -1,4 +1,3 @@
-import { profile } from "@/data/profile";
 import { getAbsoluteUrl, siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -8,28 +7,25 @@ export function GET() {
 
 > ${siteConfig.description}
 
-## Página oficial
-- Site: ${getAbsoluteUrl("/")}
-- Contato: ${getAbsoluteUrl("/#contato")}
-- Idioma: português do Brasil (pt-BR)
-- Modalidade: atendimento online
+Viviane Barbosa é psicóloga e atende brasileiros que vivem fora do Brasil. As sessões são por videochamada, em português. Os valores e os horários, considerando o fuso de cada pessoa, são combinados antes da primeira consulta.
 
-## Profissional
-${profile.displayName} é psicóloga e oferece psicoterapia online em português para brasileiros que vivem fora do país.
+O atendimento aborda experiências como saudade, solidão, ansiedade, dificuldade de pertencimento e adaptação a outro país. O site é informativo e não oferece atendimento de urgência.
 
-## Psicoterapia online para brasileiros no exterior
-Acompanhamento para questões como solidão, crises de ansiedade, dificuldade de pertencimento, exaustão e adaptação a um novo país.
+## Atendimento
+- [Página inicial](${getAbsoluteUrl("/")}): Visão geral da psicoterapia online para brasileiros no exterior.
+- [Viviane Barbosa](${getAbsoluteUrl("/#sobre")}): Apresentação da psicóloga e do foco do atendimento.
+- [O que vamos trabalhar](${getAbsoluteUrl("/#focos")}): Temas que podem ser abordados na psicoterapia.
+- [Como funciona](${getAbsoluteUrl("/#como-funciona")}): Primeiro contato, valores, horários e início do atendimento.
+- [Agende sua consulta](${getAbsoluteUrl("/#contato")}): Canal oficial para solicitar atendimento.
 
-## Forma de atendimento
-Os encontros são online, em português, com horário combinado de acordo com a disponibilidade e o fuso de cada pessoa. Valores e horários são informados no primeiro contato.
-
-## Escopo e contato
-O conteúdo do site é informativo e não substitui avaliação profissional ou atendimento de urgência. Para saber mais sobre o atendimento ou agendar uma consulta, use o canal oficial de contato: ${getAbsoluteUrl("/#contato")}.
+## Optional
+- [Aviso de privacidade](${getAbsoluteUrl("/privacidade")}): Informações sobre os dados solicitados no formulário.
 `;
 
   return new Response(content, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
+      "Content-Language": siteConfig.language,
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
     },
   });
