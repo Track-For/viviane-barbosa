@@ -27,11 +27,11 @@ export default function HomePage() {
         <FocusAreas />
         <ShaderStory />
         <AttendanceModes />
-        <FinalCta />
-        <EditorialGallery />
-        <Approach />
         <Process />
         <Contact />
+        <EditorialGallery />
+        <Approach />
+        <FinalCta />
       </ParallaxMain>
       <JsonLd id="viviane-barbosa-structured-data" data={structuredData} />
     </>
