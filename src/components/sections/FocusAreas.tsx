@@ -69,21 +69,19 @@ export function FocusAreas() {
       .to(outgoing, {
         xPercent: direction * -8,
         autoAlpha: 0,
-        filter: "blur(7px)",
         duration: 0.22,
         stagger: 0.025,
       })
       .add(() => flushSync(() => setActive(index)))
       .fromTo(
         detail.current.querySelectorAll("[data-focus-content]"),
-        { xPercent: direction * 10, autoAlpha: 0, filter: "blur(8px)" },
+        { xPercent: direction * 10, autoAlpha: 0 },
         {
           xPercent: 0,
           autoAlpha: 1,
-          filter: "blur(0px)",
           duration: 0.46,
           stagger: 0.045,
-          clearProps: "transform,filter,opacity,visibility",
+          clearProps: "transform,opacity,visibility",
         },
       );
   };

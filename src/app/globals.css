@@ -604,18 +604,6 @@ canvas {
   box-shadow: inset 0 -9rem 12rem rgb(41 44 39 / 0.13);
 }
 
-.flow-field {
-  position: absolute;
-  z-index: 0;
-  top: -20%;
-  left: -18%;
-  width: min(58vw, 52rem);
-  aspect-ratio: 1;
-  opacity: 0.28;
-  filter: blur(2px);
-  pointer-events: none;
-}
-
 .hero-grid {
   position: relative;
   z-index: 3;
@@ -758,6 +746,14 @@ canvas {
 
 .displacement-image__canvas {
   z-index: 1;
+  /* The shader mounts after idle; fade it over the static image so the swap is invisible. */
+  animation: displacement-fade-in 900ms ease 250ms both;
+}
+
+@keyframes displacement-fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .image-reveal {
@@ -1334,13 +1330,11 @@ canvas {
 @keyframes mode-detail-glide {
   from {
     opacity: 0;
-    filter: blur(8px);
     transform: translateX(1.25rem);
   }
 
   to {
     opacity: 1;
-    filter: blur(0);
     transform: translateX(0);
   }
 }
@@ -2276,12 +2270,6 @@ canvas {
     opacity: 0.76;
   }
 
-  .flow-field {
-    top: -8rem;
-    left: -12rem;
-    width: 38rem;
-  }
-
   .cinematic-marquee__track {
     padding-block: 1.1rem;
   }
@@ -2605,8 +2593,6 @@ canvas {
   }
 
   .displacement-image__canvas,
-  .therapeutic-light__canvas,
-  .flow-field,
   .cinematic-halo,
   .scroll-progress {
     display: none;

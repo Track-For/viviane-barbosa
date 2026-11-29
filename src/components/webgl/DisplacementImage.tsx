@@ -101,7 +101,6 @@ const fragmentShader = /* glsl */ `
 function ImagePlane({ src, reducedMotion }: { src: string; reducedMotion: boolean }) {
   const material = useRef<THREE.ShaderMaterial>(null);
   const pointer = useRef(new THREE.Vector2(0, 0));
-  const scrollTarget = useRef(0);
   const texture = useTexture(src);
   const { size } = useThree();
 
@@ -109,21 +108,6 @@ function ImagePlane({ src, reducedMotion }: { src: string; reducedMotion: boolea
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.needsUpdate = true;
   }, [texture]);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      return;
-    }
-
-    const updateScroll = () => {
-      scrollTarget.current = THREE.MathUtils.clamp(window.scrollY / Math.max(window.innerHeight, 1), 0, 1);
-    };
-
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", updateScroll);
-  }, [reducedMotion]);
 
   const uniforms = useMemo(() => {
     const image = texture.image as { width?: number; height?: number } | undefined;
@@ -147,12 +131,6 @@ function ImagePlane({ src, reducedMotion }: { src: string; reducedMotion: boolea
     easing.damp2(pointer.current, [state.pointer.x, state.pointer.y], 0.35, delta);
     uniforms.uResolution.value.set(size.width, size.height);
     uniforms.uStrength.value = reducedMotion ? 0 : 1;
-    uniforms.uScroll.value = THREE.MathUtils.damp(
-      uniforms.uScroll.value,
-      scrollTarget.current,
-      4.5,
-      Math.min(delta, 0.05),
-    );
 
     if (!reducedMotion) {
       uniforms.uTime.value += Math.min(delta, 0.05);
@@ -192,7 +170,42 @@ class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean
 export default function DisplacementImage({ src }: { src: string }) {
   const reducedMotion = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(true);
+  const [visible, setVisible] = useState(true);
+  const [scrolling, setScrolling] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  // Mount three.js only once the browser is idle so it doesn't compete with
+  // hydration and the intro animations; the Next image is shown meanwhile.
+  useEffect(() => {
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => setReady(true), { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+
+    const id = setTimeout(() => setReady(true), 1200);
+    return () => clearTimeout(id);
+  }, []);
+
+  // Pause the render loop while the page scrolls: the frame is already moved by
+  // the GSAP parallax, and a live shader there competes with scrolling.
+  useEffect(() => {
+    if (reducedMotion) {
+      return;
+    }
+
+    let idle: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      setScrolling(true);
+      clearTimeout(idle);
+      idle = setTimeout(() => setScrolling(false), 180);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearTimeout(idle);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const element = root.current;
@@ -202,13 +215,17 @@ export default function DisplacementImage({ src }: { src: string }) {
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => setActive(entry.isIntersecting),
+      ([entry]) => setVisible(entry.isIntersecting),
       { rootMargin: "20% 0px" },
     );
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [reducedMotion]);
+  }, [reducedMotion, ready]);
+
+  if (!ready) {
+    return null;
+  }
 
   return (
     <WebGLBoundary>
@@ -217,7 +234,7 @@ export default function DisplacementImage({ src }: { src: string }) {
           orthographic
           camera={{ position: [0, 0, 2], zoom: 1 }}
           dpr={[1, 1.35]}
-          frameloop={reducedMotion || !active ? "demand" : "always"}
+          frameloop={reducedMotion || !visible || scrolling ? "demand" : "always"}
           gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
         >
           <Suspense fallback={null}>
