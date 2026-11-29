@@ -2,14 +2,13 @@
 
 import { useRef, type ReactNode } from "react";
 
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 export function ParallaxMain({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
-    let active = true;
 
     media.add({
       desktop: "(min-width: 901px)",
@@ -41,7 +40,7 @@ export function ParallaxMain({ children }: { children: ReactNode }) {
               trigger: element.closest(trigger),
               start: hero ? "clamp(top top)" : "clamp(top bottom)",
               end: "clamp(bottom top)",
-              scrub: 0.65,
+              scrub: true,
               invalidateOnRefresh: true,
               onToggle: (self) => {
                 element.style.willChange = self.isActive ? "transform" : "";
@@ -60,16 +59,10 @@ export function ParallaxMain({ children }: { children: ReactNode }) {
       };
     }, root);
 
-    const refresh = () => { if (active) ScrollTrigger.refresh(); };
-    const images = Array.from(root.current?.querySelectorAll("img") ?? []);
-    images.forEach((image) => image.addEventListener("load", refresh));
-    document.fonts.ready.then(refresh);
-
-    return () => {
-      active = false;
-      images.forEach((image) => image.removeEventListener("load", refresh));
-      media.revert();
-    };
+    // Images use fixed frames (fill / width+height), so loading them never
+    // changes layout. SmoothScroll already refreshes on window load and fonts;
+    // refreshing here on each lazy image load caused jumps mid-scroll.
+    return () => media.revert();
   }, { scope: root });
 
   return <main ref={root} className="overflow-x-clip">{children}</main>;

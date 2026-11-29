@@ -32,7 +32,7 @@ export function CinematicMotion() {
           trigger: ".editorial-gallery__grid",
           start: "top 92%",
           end: "bottom 18%",
-          scrub: 0.72,
+          scrub: true,
           invalidateOnRefresh: true,
           onEnter: setGalleryWillChange,
           onEnterBack: setGalleryWillChange,
@@ -89,7 +89,7 @@ export function CinematicMotion() {
               trigger: element,
               start: "top 86%",
               end: "bottom 52%",
-              scrub: 0.75,
+              scrub: true,
             },
           },
         );
