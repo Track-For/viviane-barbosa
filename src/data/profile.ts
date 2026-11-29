@@ -9,8 +9,8 @@ export const profile = {
 } as const;
 
 export const profileLinks = {
-  whatsapp: "[WHATSAPP]",
-  email: "[E-MAIL]",
-  instagram: "[INSTAGRAM]",
+  whatsapp: "+55 13 98883-8273",
+  email: "psi.vivibarbosa@gmail.com",
+  instagram: "https://www.instagram.com/psivivianebarbosa/",
   scheduling: "[LINK DE AGENDAMENTO]",
 } as const;

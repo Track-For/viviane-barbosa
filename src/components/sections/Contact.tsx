@@ -58,7 +58,16 @@ export function Contact() {
     }
 
     setStatus("ready");
-    window.open(url, "_blank", "noopener,noreferrer");
+    // Validation is async, so some browsers (Safari, in-app browsers) block the
+    // popup; fall back to opening WhatsApp in the same tab.
+    // ("noopener" is not passed as a feature because it makes window.open
+    // always return null, which would hide whether the popup was blocked.)
+    const opened = window.open(url, "_blank");
+    if (opened) {
+      opened.opener = null;
+    } else {
+      window.location.href = url;
+    }
   };
 
   return (

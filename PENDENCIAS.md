@@ -6,9 +6,6 @@ Substituir todos os placeholders:
 
 - `[NOME COMPLETO]`
 - `[CRP]`
-- `[WHATSAPP]`
-- `[E-MAIL]`
-- `[INSTAGRAM]`
 - `[LINK DE AGENDAMENTO]`
 - `[PÚBLICO ATENDIDO]`
 - `[ABORDAGEM]`
