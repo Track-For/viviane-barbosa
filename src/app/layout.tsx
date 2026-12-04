@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Allura, Cormorant_Garamond, DM_Mono, Geist } from "next/font/google";
 import type { ReactNode } from "react";
-import Script from "next/script";
 import { ViewTransitions } from "next-view-transitions";
 
 import { Grain } from "@/components/layout/Grain";
@@ -13,6 +12,9 @@ import { ScrollColorShift } from "@/components/layout/ScrollColorShift";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { CookieConsent } from "@/components/analytics/CookieConsent";
+import { WhatsAppClickTracker } from "@/components/analytics/WhatsAppClickTracker";
+import { consentDefaultScript, gtmLoaderScript } from "@/components/analytics/consent";
 import { getSiteUrl, siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -102,18 +104,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         lang="pt-BR"
         className={`${geist.variable} ${dmMono.variable} ${allura.variable} ${cormorant.variable}`}
       >
+        <head>
+          {/* Consent Mode v2 antes do GTM: nada é medido até o visitante aceitar. */}
+          <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
+          <script dangerouslySetInnerHTML={{ __html: gtmLoaderScript(GTM_ID) }} />
+        </head>
         <body>
-          <Script id="google-tag-manager" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
-          </Script>
-          <Script
-            id="google-tag-manager-src"
-            src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-            strategy="afterInteractive"
-          />
           <noscript>
             <iframe
               src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -131,6 +127,8 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
             {children}
             <Footer />
             <WhatsAppFloat />
+            <WhatsAppClickTracker />
+            <CookieConsent />
             <Grain />
           </SmoothScroll>
         </body>

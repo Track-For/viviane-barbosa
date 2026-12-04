@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { profile, profileLinks } from "@/data/profile";
 import { getConfiguredValue } from "@/lib/content";
+import { track } from "@/lib/track";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const contactSchema = z.object({
@@ -58,6 +59,8 @@ export function Contact() {
     }
 
     setStatus("ready");
+    track("generate_lead", { form_name: "contato", lead_channel: "whatsapp" });
+    track("whatsapp_click", { click_location: "formulario", link_url: url.split("?")[0] });
     // Validation is async, so some browsers (Safari, in-app browsers) block the
     // popup; fall back to opening WhatsApp in the same tab.
     // ("noopener" is not passed as a feature because it makes window.open

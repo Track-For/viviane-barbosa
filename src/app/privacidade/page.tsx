@@ -57,8 +57,12 @@ export default function PrivacyPage() {
         <section>
           <h2>Rastreamento</h2>
           <p>
-            Esta versão não utiliza Google Analytics, Meta Pixel, Hotjar ou outros scripts de rastreamento de
-            terceiros.
+            O site usa o Google Tag Manager, o Google Analytics 4 e as tags de conversão do Google Ads para entender
+            as visitas e medir os anúncios (por exemplo, quantas pessoas clicam para falar pelo WhatsApp). Esses
+            cookies só são ativados se você clicar em &quot;Aceitar&quot; no aviso de cookies. Se recusar, nenhum
+            cookie de medição ou de publicidade é gravado. O conteúdo das mensagens e os dados do formulário não são
+            enviados a essas ferramentas. Para mudar sua escolha, limpe os dados do site no navegador e o aviso
+            aparecerá de novo.
           </p>
         </section>
 
