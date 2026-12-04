@@ -48,7 +48,7 @@ export function About() {
         <Reveal className="about-copy" delay={0.08}>
           <h3 className="about-copy__lead">Quem sou</h3>
           <p>{profile.bio}</p>
-          <h3>A dor que resolvo</h3>
+          <h3>Compreendo sua dor</h3>
           <p>
             Morar fora pode trazer conquistas e oportunidades, mas também solidão, ansiedade, conflitos internos,
             dificuldade de pertencimento e a sensação de precisar ser forte o tempo todo, mesmo quando
