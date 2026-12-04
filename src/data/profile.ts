@@ -2,7 +2,7 @@ export const profile = {
   displayName: "Viviane Barbosa",
   fullName: "[NOME COMPLETO]",
   profession: "Psicóloga",
-  crp: "[CRP]",
+  crp: "CRP 06/145305",
   hours: "[HORÁRIOS]",
   bio: "Sou Viviane Barbosa, psicóloga, e meu trabalho é voltado a brasileiros que vivem no exterior",
   education: "[FORMAÇÃO]",

@@ -5,7 +5,6 @@
 Substituir todos os placeholders:
 
 - `[NOME COMPLETO]`
-- `[CRP]`
 - `[LINK DE AGENDAMENTO]`
 - `[PÚBLICO ATENDIDO]`
 - `[ABORDAGEM]`
