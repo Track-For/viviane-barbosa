@@ -12,5 +12,5 @@ export const profileLinks = {
   whatsapp: "+55 13 98883-8273",
   email: "psi.vivibarbosa@gmail.com",
   instagram: "https://www.instagram.com/psivivianebarbosa/",
-  scheduling: "[LINK DE AGENDAMENTO]",
+  scheduling: "https://calendar.app.google/Xm3hUk8G9x4HEBXA6",
 } as const;

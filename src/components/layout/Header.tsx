@@ -4,7 +4,7 @@ import { Link } from "next-view-transitions";
 import { useEffect, useState } from "react";
 
 import { ButtonLink } from "@/components/ui/Button";
-import { profile } from "@/data/profile";
+import { profile, profileLinks } from "@/data/profile";
 
 const navigation = [
   { label: "Sobre", href: "/#sobre" },
@@ -46,7 +46,7 @@ export function Header() {
           ))}
         </nav>
 
-        <ButtonLink href="/#contato" className="header-cta" showArrow>
+        <ButtonLink href={profileLinks.scheduling} className="header-cta" showArrow>
           Agende sua consulta
         </ButtonLink>
 
@@ -73,9 +73,9 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link href="/#contato" onClick={() => setOpen(false)}>
+          <a href={profileLinks.scheduling} onClick={() => setOpen(false)}>
             Agende sua consulta
-          </Link>
+          </a>
         </nav>
       ) : null}
     </header>

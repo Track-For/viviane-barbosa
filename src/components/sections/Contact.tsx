@@ -45,7 +45,7 @@ export function Contact() {
   const submit = async (data: ContactFormData) => {
     const message = [
       `Olá, meu nome é ${data.name}.`,
-      "Gostaria de agendar uma consulta de psicoterapia online.",
+      "Gostaria de informações sobre a psicoterapia online.",
       `Meu contato: ${data.contact}.`,
       data.message ? `Mensagem: ${data.message}` : "",
     ]
@@ -80,7 +80,7 @@ export function Contact() {
           <SectionLabel>Primeiro contato</SectionLabel>
           <h2>Conte onde você está e o que procura</h2>
           <p>
-            Para saber mais sobre as sessões ou agendar sua consulta, informe seu país e fuso horário.
+            Para tirar dúvidas sobre as sessões, envie uma mensagem.
             Você pode usar este formulário sem compartilhar informações clínicas
           </p>
 
@@ -138,7 +138,7 @@ export function Contact() {
           </div>
 
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Preparando mensagem" : "Agende sua consulta"}
+            {isSubmitting ? "Preparando mensagem" : "Enviar pelo WhatsApp"}
           </Button>
 
           <div className="form-status" aria-live="polite">

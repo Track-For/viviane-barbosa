@@ -1,6 +1,7 @@
 import { Laptop } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/Button";
+import { profileLinks } from "@/data/profile";
 import { InfoPill } from "@/components/ui/InfoPill";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { onlineAttendance } from "@/data/attendance";
@@ -29,7 +30,7 @@ export function AttendanceModes() {
             <h3>{onlineAttendance.title}</h3>
             <p className="mode-detail__summary">{onlineAttendance.summary}</p>
             <p>{onlineAttendance.detail}</p>
-            <ButtonLink href="#contato" variant="secondary" showArrow>
+            <ButtonLink href={profileLinks.scheduling} variant="secondary" showArrow>
               Agende sua consulta
             </ButtonLink>
           </div>
