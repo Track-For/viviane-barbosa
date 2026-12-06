@@ -1,4 +1,3 @@
-import { profileLinks } from "@/data/profile";
 import { getAbsoluteUrl, siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -17,7 +16,7 @@ O atendimento aborda experiências como saudade, solidão, ansiedade, dificuldad
 - [Viviane Barbosa](${getAbsoluteUrl("/#sobre")}): Apresentação da psicóloga e do foco do atendimento.
 - [O que vamos trabalhar](${getAbsoluteUrl("/#focos")}): Temas que podem ser abordados na psicoterapia.
 - [Como funciona](${getAbsoluteUrl("/#como-funciona")}): Primeiro contato, valores, horários e início do atendimento.
-- [Agende sua consulta](${profileLinks.scheduling}): Horários disponíveis para agendamento.
+- [Contato](${getAbsoluteUrl("/#contato")}): Informações sobre valores e pagamento. O agendamento é feito após a confirmação do Pix.
 
 ## Optional
 - [Aviso de privacidade](${getAbsoluteUrl("/privacidade")}): Informações sobre os dados solicitados no formulário.

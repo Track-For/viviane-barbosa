@@ -5,6 +5,11 @@ import { useEffect, useState } from "react";
 
 import { ButtonLink } from "@/components/ui/Button";
 import { profile, profileLinks } from "@/data/profile";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const whatsappUrl = buildWhatsAppUrl(profileLinks.whatsapp, "Olá, gostaria de informações sobre o atendimento.");
+const contactHref = whatsappUrl ?? "/#contato";
+const contactLabel = whatsappUrl ? "Fale pelo WhatsApp" : "Entre em contato";
 
 const navigation = [
   { label: "Sobre", href: "/#sobre" },
@@ -46,8 +51,8 @@ export function Header() {
           ))}
         </nav>
 
-        <ButtonLink href={profileLinks.scheduling} className="header-cta" showArrow>
-          Agende sua consulta
+        <ButtonLink href={contactHref} className="header-cta" showArrow>
+          {contactLabel}
         </ButtonLink>
 
         <button
@@ -73,8 +78,8 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <a href={profileLinks.scheduling} onClick={() => setOpen(false)}>
-            Agende sua consulta
+          <a href={contactHref} onClick={() => setOpen(false)}>
+            {contactLabel}
           </a>
         </nav>
       ) : null}

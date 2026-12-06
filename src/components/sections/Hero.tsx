@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useRef } from "react";
 
 import { ButtonLink } from "@/components/ui/Button";
-import { profileLinks } from "@/data/profile";
 import { ImageReveal } from "@/components/ui/ImageReveal";
 import { media } from "@/data/media";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -94,8 +93,8 @@ export function Hero() {
             <ButtonLink href="#sobre" variant="secondary">
               Veja como posso te ajudar
             </ButtonLink>
-            <ButtonLink href={profileLinks.scheduling} showArrow>
-              Agende sua consulta
+            <ButtonLink href="/#contato" showArrow>
+              Entre em contato
             </ButtonLink>
           </div>
         </div>
