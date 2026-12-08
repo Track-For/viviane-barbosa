@@ -3,7 +3,7 @@
 :root {
   --page: #f5f1eb;
   --ink: #292c27;
-  --muted: rgb(41 44 39 / 0.72);
+  --muted: rgb(41 44 39 / 0.8);
   --accent: #a8b2a1;
   --accent-strong: #52776f;
   --sage: #a8b2a1;
@@ -29,7 +29,7 @@
 :root[data-scroll-tone="sage"] {
   --page: #a8b2a1;
   --ink: #292c27;
-  --muted: rgb(41 44 39 / 0.78);
+  --muted: rgb(41 44 39 / 0.86);
   --surface: #f5f1eb;
   --surface-strong: #ffffff;
   --line: rgb(41 44 39 / 0.18);
@@ -39,7 +39,7 @@
 
 @property --page { syntax: "<color>"; inherits: true; initial-value: #f5f1eb; }
 @property --ink { syntax: "<color>"; inherits: true; initial-value: #292c27; }
-@property --muted { syntax: "<color>"; inherits: true; initial-value: rgb(41 44 39 / 0.72); }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: rgb(41 44 39 / 0.8); }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
 @property --surface-strong { syntax: "<color>"; inherits: true; initial-value: #a8b2a1; }
 @property --line { syntax: "<color>"; inherits: true; initial-value: rgb(41 44 39 / 0.15); }
@@ -2667,5 +2667,256 @@ canvas {
     right: 5.25rem;
     bottom: max(0.9rem, env(safe-area-inset-bottom));
     max-width: none;
+  }
+}
+
+/* ==========================================================================
+   Efeitos premium (playbook efeitos-premium.md, 2026-12-07)
+   MotionOrchestrator liga os efeitos por data-*; sem JS, tudo aparece normal.
+   ========================================================================== */
+
+:root {
+  --attendance-bg: color-mix(in srgb, var(--surface-strong) 64%, var(--page));
+}
+
+/* ---------- Vidro líquido (só Chromium: html.has-liquid) ---------- */
+.liquid-glass-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-chips .glass-panel,
+.editorial-gallery__zoom-copy .glass-panel {
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+html.has-liquid .site-header__inner {
+  backdrop-filter: url(#liquid-glass) blur(10px) saturate(150%) brightness(1.04);
+}
+
+html.has-liquid .hero-chips .glass-panel,
+html.has-liquid .editorial-gallery__zoom-copy .glass-panel,
+html.has-liquid .contact-form.glass-panel {
+  backdrop-filter: url(#liquid-glass) blur(6px) saturate(170%) brightness(1.06);
+}
+
+/* ---------- Hero: palavras em máscara + luz que respira ---------- */
+.hero-copy h1 .hero-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: top;
+}
+
+.hero-copy h1 [data-hero-word] {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-js:not(.motion-fallback) [data-hero-word] {
+    transform: translateY(115%);
+  }
+
+  html.motion-js:not(.motion-fallback) [data-hero-meta] {
+    opacity: 0;
+  }
+}
+
+.breath-canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+.breath-canvas[data-ready] {
+  opacity: 0.9;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-chips li {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Marca-texto ---------- */
+.highlighted-text {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+.highlighted-text__wash {
+  position: absolute;
+  z-index: -1;
+  inset: 0.42em -0.12em 0.02em;
+  border-radius: 0.2em;
+  background: rgb(245 241 235 / 0.62);
+  transform-origin: left center;
+}
+
+/* ---------- Manifesto ---------- */
+.manifesto-word {
+  display: inline;
+}
+
+/* ---------- Bordas onduladas ---------- */
+.story-sequence {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.edge {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  width: 100%;
+  height: clamp(22px, 4vw, 60px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edge--top {
+  top: -1px;
+}
+
+.edge--bottom {
+  bottom: -1px;
+  transform: scaleY(-1);
+}
+
+.edge svg {
+  display: block;
+  width: 104%;
+  height: 100%;
+  margin-left: -2%;
+  transform: translateX(var(--edge-shift, 0px));
+}
+
+.story-card[data-tilt] {
+  will-change: transform;
+}
+
+/* ---------- Zoom que cobre a tela (só desktop, html.zoom-on) ---------- */
+.editorial-gallery__media {
+  position: relative;
+}
+
+.editorial-gallery__zoom-copy {
+  display: none;
+}
+
+html.zoom-on .editorial-gallery {
+  overflow: clip;
+  padding-bottom: 0;
+}
+
+html.zoom-on .editorial-gallery__zoom {
+  position: relative;
+  height: 260vh;
+}
+
+html.zoom-on .editorial-gallery__grid {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-top: 0;
+}
+
+html.zoom-on .editorial-gallery__item--center {
+  position: relative;
+}
+
+html.zoom-on .editorial-gallery__item--center .editorial-gallery__caption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+}
+
+html.zoom-on .editorial-gallery__media {
+  z-index: 2;
+  transform-origin: center;
+  will-change: transform, clip-path;
+}
+
+html.zoom-on .editorial-gallery__zoom-copy {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 28vh;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.editorial-gallery__zoom-copy p {
+  max-width: 30ch;
+  margin: 0;
+  padding: 1.1rem 1.6rem;
+  border-radius: 1.2rem;
+  color: var(--ink);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* ---------- Fundo interativo (luzes) no CTA final ---------- */
+.final-cta__inner > .serene-bg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Celular: cartões do processo empilhados ---------- */
+@media (max-width: 900px) {
+  .process-section {
+    overflow: clip;
+  }
+
+  .process-panel[data-stack] {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-canvas {
+    transition: none;
+  }
+
+  .process-panel[data-stack] {
+    position: relative;
+    top: auto;
   }
 }

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { afterLoadIdle, gsap, useGSAP } from "@/lib/gsap";
 
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,8 +15,11 @@ export function ScrollProgress() {
         return;
       }
 
-      gsap.fromTo(
-        ref.current,
+      const element = ref.current;
+      let tween: gsap.core.Tween | null = null;
+      const cancel = afterLoadIdle(() => {
+      tween = gsap.fromTo(
+        element,
         { scaleX: 0 },
         {
           scaleX: 1,
@@ -29,6 +32,12 @@ export function ScrollProgress() {
           },
         },
       );
+      });
+      return () => {
+        cancel();
+        tween?.scrollTrigger?.kill();
+        tween?.kill();
+      };
     },
     { scope: ref, dependencies: [reduced] },
   );

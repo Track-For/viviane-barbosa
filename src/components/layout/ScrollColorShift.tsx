@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { afterLoadIdle, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /**
  * Toggles the sage palette once the reader passes ~65% of the page.
@@ -16,7 +16,9 @@ export function ScrollColorShift() {
       root.dataset.scrollTone = tone;
     };
 
-    const trigger = ScrollTrigger.create({
+    let trigger: ScrollTrigger | null = null;
+    const cancel = afterLoadIdle(() => {
+    trigger = ScrollTrigger.create({
       trigger: root,
       start: () => ScrollTrigger.maxScroll(window) * 0.65,
       end: "max",
@@ -25,9 +27,11 @@ export function ScrollColorShift() {
       onLeaveBack: () => setTone("base"),
       onRefresh: (self) => setTone(self.progress > 0 ? "sage" : "base"),
     });
+    });
 
     return () => {
-      trigger.kill();
+      cancel();
+      trigger?.kill();
       delete root.dataset.scrollTone;
     };
   });

@@ -1,50 +1,20 @@
-"use client";
+import type { ReactNode } from "react";
 
-import { useRef, type ReactNode } from "react";
-
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { gsap, useGSAP } from "@/lib/gsap";
-
+/**
+ * Bloco que entra ao rolar. A animação é feita em lote pelo MotionOrchestrator
+ * (`data-reveal` + ScrollTrigger.batch), depois do load. Sem JS, aparece normal.
+ * `delay` fica na assinatura por compatibilidade; o lote já escalona os blocos.
+ */
 export function Reveal({
   children,
   className = "",
-  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
-  useGSAP(
-    () => {
-      if (!ref.current || reduced) {
-        return;
-      }
-
-      gsap.fromTo(
-        ref.current,
-        { y: 36, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.85,
-          delay,
-          ease: "calm",
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 86%",
-            once: true,
-          },
-        },
-      );
-    },
-    { scope: ref, dependencies: [delay, reduced] },
-  );
-
   return (
-    <div ref={ref} className={className}>
+    <div className={className} data-reveal>
       {children}
     </div>
   );

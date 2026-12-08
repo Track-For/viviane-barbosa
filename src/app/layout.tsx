@@ -6,10 +6,9 @@ import { ViewTransitions } from "next-view-transitions";
 import { Grain } from "@/components/layout/Grain";
 import { CinematicMotion } from "@/components/layout/CinematicMotion";
 import { Header } from "@/components/layout/Header";
-import { Preloader } from "@/components/layout/Preloader";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { ScrollColorShift } from "@/components/layout/ScrollColorShift";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { MotionOrchestrator } from "@/components/motion/MotionOrchestrator";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { CookieConsent } from "@/components/analytics/CookieConsent";
@@ -19,6 +18,8 @@ import { getSiteUrl, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const GTM_ID = "GTM-W7VZX735";
+
+const motionBootScript = `(function(d){var h=d.documentElement;h.classList.add('motion-js');setTimeout(function(){if(!h.classList.contains('motion-ready'))h.classList.add('motion-fallback')},3000)})(document);`;
 
 const geist = Geist({
   subsets: ["latin"],
@@ -108,6 +109,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {/* Consent Mode v2 antes do GTM: nada é medido até o visitante aceitar. */}
           <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
           <script dangerouslySetInnerHTML={{ __html: gtmLoaderScript(GTM_ID) }} />
+          {/* Esconde as palavras do h1 até a intro rodar; se o JS falhar, mostra em 3 s. */}
+          <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
         </head>
         <body>
           <noscript>
@@ -118,8 +121,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               style={{ display: "none", visibility: "hidden" }}
             />
           </noscript>
-          <SmoothScroll>
-            <Preloader />
+          <MotionOrchestrator>
             <ScrollProgress />
             <ScrollColorShift />
             <CinematicMotion />
@@ -130,7 +132,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <WhatsAppClickTracker />
             <CookieConsent />
             <Grain />
-          </SmoothScroll>
+          </MotionOrchestrator>
         </body>
       </html>
     </ViewTransitions>
