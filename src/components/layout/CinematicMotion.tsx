@@ -25,6 +25,44 @@ export function CinematicMotion() {
 
     media.add("(min-width: 901px)", () => {
       const cleanups: Array<() => void> = [];
+      const galleryItems = gsap.utils.toArray<HTMLElement>(".editorial-gallery__item > .image-reveal");
+      const setGalleryWillChange = () => gsap.set(galleryItems, { willChange: "transform" });
+      const clearGalleryWillChange = () => gsap.set(galleryItems, { clearProps: "willChange" });
+      const galleryTimeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".editorial-gallery__grid",
+          start: "top 92%",
+          end: "bottom 18%",
+          scrub: true,
+          invalidateOnRefresh: true,
+          onEnter: setGalleryWillChange,
+          onEnterBack: setGalleryWillChange,
+          onLeave: clearGalleryWillChange,
+          onLeaveBack: clearGalleryWillChange,
+        },
+      });
+
+      galleryTimeline
+        .fromTo(
+          ".editorial-gallery__item--left > .image-reveal",
+          { scale: 0.9 },
+          { scale: 1, force3D: true, ease: "none" },
+          0,
+        )
+        .fromTo(
+          ".editorial-gallery__item--center > .image-reveal",
+          { scale: 0.9 },
+          { scale: 1, force3D: true, ease: "none" },
+          0,
+        )
+        .fromTo(
+          ".editorial-gallery__item--right > .image-reveal",
+          { scale: 0.9 },
+          { scale: 1, force3D: true, ease: "none" },
+          0,
+        );
+      cleanups.push(clearGalleryWillChange);
+
       [".about-copy__lead", ".final-cta h2"].forEach((selector, index) => {
         const element = document.querySelector<HTMLElement>(selector);
 

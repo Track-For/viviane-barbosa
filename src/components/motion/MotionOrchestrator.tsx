@@ -193,41 +193,6 @@ export function MotionOrchestrator({ children }: { children: ReactNode }) {
             shift();
           }
 
-          // Zoom que cobre a tela (dany zoom-section): só desktop
-          media.add("(min-width: 901px)", () => {
-            const zoom = scope.querySelector<HTMLElement>("[data-zoom-section]");
-            const zoomMedia = zoom?.querySelector<HTMLElement>("[data-zoom-media]");
-            if (!zoom || !zoomMedia) return;
-            html.classList.add("zoom-on");
-            ScrollTrigger.refresh();
-            const cover = () =>
-              Math.max(innerWidth / zoomMedia.offsetWidth, innerHeight / zoomMedia.offsetHeight) * 1.035;
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: zoom,
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-            tl.fromTo(
-              zoomMedia,
-              { clipPath: "inset(0% 0% 0% 0% round 6px)", scale: 1 },
-              { clipPath: "inset(0% 0% 0% 0% round 0px)", scale: cover, duration: 1, ease: "none" },
-              0,
-            )
-              .to("[data-zoom-left]", { xPercent: -70, opacity: 0, duration: 0.5, ease: "none" }, 0.04)
-              .to("[data-zoom-right]", { xPercent: 70, opacity: 0, duration: 0.5, ease: "none" }, 0.04)
-              .to("[data-zoom-caption]", { opacity: 0, duration: 0.2, ease: "none" }, 0)
-              .fromTo("[data-zoom-copy]", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0.66);
-            const img = zoomMedia.querySelector("img");
-            if (img) tl.fromTo(img, { scale: 1.16 }, { scale: 1.01, duration: 1, ease: "none" }, 0);
-            return () => {
-              html.classList.remove("zoom-on");
-            };
-          });
-
           // Celular: cartões empilhados que encolhem (talita)
           media.add("(max-width: 900px)", () => {
             const cards = gsap.utils.toArray<HTMLElement>("[data-stack]", scope);
@@ -284,7 +249,7 @@ export function MotionOrchestrator({ children }: { children: ReactNode }) {
         media.revert();
         if (ticker) gsap.ticker.remove(ticker);
         lenis?.destroy();
-        html.classList.remove("lenis-on", "motion-ready", "zoom-on");
+        html.classList.remove("lenis-on", "motion-ready");
       };
     },
     { scope: root },
