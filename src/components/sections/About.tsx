@@ -49,7 +49,7 @@ export function About() {
           <h3 className="about-copy__lead">Quem sou</h3>
           <p>{profile.bio}</p>
           <h3>Compreendo sua dor</h3>
-          <p>
+          <p className="about-copy__manifesto" data-manifesto>
             Morar fora pode trazer conquistas e oportunidades, mas também solidão, ansiedade, conflitos internos,
             dificuldade de pertencimento e a sensação de precisar ser forte o tempo todo, mesmo quando
             emocionalmente você não está bem

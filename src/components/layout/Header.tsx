@@ -38,7 +38,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="site-header__inner glass-panel">
-        <Link className="wordmark" href="/#inicio" aria-label="Ir ao início">
+        <Link className="wordmark" href="/#inicio" aria-label={`${profile.displayName} ${profile.profession}, ir ao início`}>
           <span>{profile.displayName}</span>
           <small>{profile.profession}</small>
         </Link>

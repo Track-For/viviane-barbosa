@@ -10,7 +10,7 @@ export function Process() {
 
         <div className="process-track">
           {processSteps.map((step) => (
-            <article key={step.title} className="process-panel">
+            <article key={step.title} className="process-panel" data-stack data-rise>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
             </article>
