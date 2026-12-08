@@ -21,9 +21,8 @@ export function EditorialGallery() {
           </Reveal>
         </div>
 
-        <div className="editorial-gallery__zoom" data-zoom-section>
         <div className="editorial-gallery__grid">
-          <figure className="editorial-gallery__item editorial-gallery__item--left" data-zoom-left>
+          <figure className="editorial-gallery__item editorial-gallery__item--left">
             <ImageReveal mode="curtain" delay={0.08}>
               <div className="editorial-gallery__frame editorial-gallery__frame--side">
                 <Image
@@ -43,7 +42,7 @@ export function EditorialGallery() {
           </figure>
 
           <figure className="editorial-gallery__item editorial-gallery__item--center">
-            <div className="editorial-gallery__media" data-zoom-media>
+            <ImageReveal mode="vertical">
               <div className="editorial-gallery__frame editorial-gallery__frame--center">
                 <Image
                   src={media.support.src}
@@ -51,17 +50,17 @@ export function EditorialGallery() {
                   fill
                   placeholder="blur"
                   blurDataURL={media.support.blurDataURL}
-                  sizes="100vw"
+                  sizes="(max-width: 900px) 100vw, 44vw"
                 />
               </div>
-            </div>
-            <figcaption className="media-caption editorial-gallery__caption" data-zoom-caption>
+            </ImageReveal>
+            <figcaption className="media-caption editorial-gallery__caption">
               <span>Presença e conforto</span>
               <small>Acolhimento em português, com atenção ao seu contexto</small>
             </figcaption>
           </figure>
 
-          <figure className="editorial-gallery__item editorial-gallery__item--right" data-zoom-right>
+          <figure className="editorial-gallery__item editorial-gallery__item--right">
             <ImageReveal mode="vertical" delay={0.14}>
               <div className="editorial-gallery__frame editorial-gallery__frame--side">
                 <Image
@@ -79,10 +78,6 @@ export function EditorialGallery() {
               <small>Atendimento online de onde você estiver</small>
             </figcaption>
           </figure>
-        </div>
-        <div className="editorial-gallery__zoom-copy" data-zoom-copy aria-hidden="true">
-          <p className="glass-panel">Um lugar calmo, no seu ritmo, de onde você estiver</p>
-        </div>
         </div>
       </div>
     </section>

@@ -20,6 +20,9 @@ export function ParallaxMain({ children }: { children: ReactNode }) {
       const layers = [
         { selector: ".hero-visual .displacement-image", trigger: ".hero-section", travel: 7, hero: true, crop: true },
         { selector: ".about-portrait__image img", trigger: ".about-portrait__image", travel: 6, crop: true },
+        { selector: ".editorial-gallery__item--left img", trigger: ".editorial-gallery__frame", travel: 7, crop: true },
+        { selector: ".editorial-gallery__item--center img", trigger: ".editorial-gallery__frame", travel: -5, crop: true },
+        { selector: ".editorial-gallery__item--right img", trigger: ".editorial-gallery__frame", travel: 9, crop: true },
         { selector: ".final-cta__depth", trigger: ".final-cta__inner", travel: -14, crop: false },
         ...(desktop ? [{ selector: ".hero-copy", trigger: ".hero-section", travel: -9, hero: true, crop: false }] : []),
       ];

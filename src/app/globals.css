@@ -2688,8 +2688,7 @@ canvas {
   pointer-events: none;
 }
 
-.hero-chips .glass-panel,
-.editorial-gallery__zoom-copy .glass-panel {
+.hero-chips .glass-panel {
   backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
 }
@@ -2699,7 +2698,6 @@ html.has-liquid .site-header__inner {
 }
 
 html.has-liquid .hero-chips .glass-panel,
-html.has-liquid .editorial-gallery__zoom-copy .glass-panel,
 html.has-liquid .contact-form.glass-panel {
   backdrop-filter: url(#liquid-glass) blur(6px) saturate(170%) brightness(1.06);
 }
@@ -2820,72 +2818,6 @@ html.has-liquid .contact-form.glass-panel {
 
 .story-card[data-tilt] {
   will-change: transform;
-}
-
-/* ---------- Zoom que cobre a tela (só desktop, html.zoom-on) ---------- */
-.editorial-gallery__media {
-  position: relative;
-}
-
-.editorial-gallery__zoom-copy {
-  display: none;
-}
-
-html.zoom-on .editorial-gallery {
-  overflow: clip;
-  padding-bottom: 0;
-}
-
-html.zoom-on .editorial-gallery__zoom {
-  position: relative;
-  height: 260vh;
-}
-
-html.zoom-on .editorial-gallery__grid {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  margin-top: 0;
-}
-
-html.zoom-on .editorial-gallery__item--center {
-  position: relative;
-}
-
-html.zoom-on .editorial-gallery__item--center .editorial-gallery__caption {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-}
-
-html.zoom-on .editorial-gallery__media {
-  z-index: 2;
-  transform-origin: center;
-  will-change: transform, clip-path;
-}
-
-html.zoom-on .editorial-gallery__zoom-copy {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 28vh;
-  left: 0;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.editorial-gallery__zoom-copy p {
-  max-width: 30ch;
-  margin: 0;
-  padding: 1.1rem 1.6rem;
-  border-radius: 1.2rem;
-  color: var(--ink);
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
-  line-height: 1.1;
-  text-align: center;
 }
 
 /* ---------- Fundo interativo (luzes) no CTA final ---------- */
