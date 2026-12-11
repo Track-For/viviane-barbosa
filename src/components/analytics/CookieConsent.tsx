@@ -67,8 +67,8 @@ export function CookieConsent() {
   return (
     <div className="cookie-consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
       <p>
-        Usamos cookies para entender as visitas ao site e medir os anúncios. Você pode aceitar ou recusar.{" "}
-        <Link href="/privacidade">Aviso de privacidade</Link>
+        Usamos cookies para medir as visitas e os anúncios.{" "}
+        <Link href="/privacidade">Saiba mais</Link>
       </p>
       <div className="cookie-consent__actions">
         <button type="button" className="button-base button-secondary" onClick={() => choose("denied")}>

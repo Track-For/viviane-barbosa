@@ -58,9 +58,11 @@ export default function PrivacyPage() {
           <h2>Rastreamento</h2>
           <p>
             O site usa o Google Tag Manager, o Google Analytics 4 e as tags de conversão do Google Ads para entender
-            as visitas e medir os anúncios (por exemplo, quantas pessoas clicam para falar pelo WhatsApp). Esses
-            cookies só são ativados se você clicar em &quot;Aceitar&quot; no aviso de cookies. Se recusar, nenhum
-            cookie de medição ou de publicidade é gravado. O conteúdo das mensagens e os dados do formulário não são
+            as visitas e medir os anúncios (por exemplo, quantas pessoas clicam para falar pelo WhatsApp). No Brasil,
+            na União Europeia, no Reino Unido e na Suíça, esses cookies só são ativados se você clicar em
+            &quot;Aceitar&quot; no aviso de cookies. Nos demais países, a medição começa ativa e você pode desligá-la a
+            qualquer momento clicando em &quot;Recusar&quot;. Se recusar, nenhum cookie de medição ou de publicidade é
+            gravado. Anúncios personalizados ficam sempre desligados. O conteúdo das mensagens e os dados do formulário não são
             enviados a essas ferramentas. Para mudar sua escolha, limpe os dados do site no navegador e o aviso
             aparecerá de novo.
           </p>

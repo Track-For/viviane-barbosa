@@ -6,6 +6,10 @@ import { BreathShader } from "@/components/webgl/BreathShader";
 import { media } from "@/data/media";
 import { profile } from "@/data/profile";
 import { getConfiguredValue } from "@/lib/content";
+import { profileLinks } from "@/data/profile";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const heroWhatsAppMessage = "Olá, Viviane! Vi seu site e gostaria de saber mais sobre a terapia online.";
 
 const headline = "Psicoterapia para você que mora fora do Brasil";
 
@@ -15,6 +19,7 @@ const headline = "Psicoterapia para você que mora fora do Brasil";
  */
 export function Hero() {
   const crp = getConfiguredValue(profile.crp);
+  const whatsappUrl = buildWhatsAppUrl(profileLinks.whatsapp, heroWhatsAppMessage);
 
   return (
     <section id="inicio" className="hero-section" data-hero>
@@ -39,7 +44,7 @@ export function Hero() {
       <div className="site-container hero-grid">
         <div className="hero-copy">
           <p data-hero-meta className="hero-eyebrow">
-            Viviane Barbosa · Psicóloga
+            Viviane Barbosa · Psicóloga brasileira
           </p>
           <h1 aria-label={headline}>
             {headline.split(" ").map((word, index) => (
@@ -55,13 +60,22 @@ export function Hero() {
             a saudade, a solidão, a ansiedade ou a adaptação a um novo país
           </p>
           <div data-hero-meta className="hero-actions">
+            {/* Anúncio → conversa: o botão principal abre o WhatsApp direto (antes rolava até o fim da página). */}
+            <ButtonLink
+              href={whatsappUrl ?? "/#contato"}
+              target={whatsappUrl ? "_blank" : undefined}
+              rel={whatsappUrl ? "noreferrer" : undefined}
+              showArrow
+            >
+              Conversar no WhatsApp
+            </ButtonLink>
             <ButtonLink href="#sobre" variant="secondary">
               Veja como posso te ajudar
             </ButtonLink>
-            <ButtonLink href="/#contato" showArrow>
-              Entre em contato
-            </ButtonLink>
           </div>
+          <p data-hero-meta className="hero-reassure">
+            Você fala direto com a Viviane e tira suas dúvidas antes de agendar.
+          </p>
           <ul data-hero-meta className="hero-chips" aria-label="Sobre o atendimento">
             <li className="glass-panel">Sessões por vídeo</li>
             <li className="glass-panel">No horário do seu fuso</li>
