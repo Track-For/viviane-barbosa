@@ -2852,3 +2852,42 @@ html.has-liquid .contact-form.glass-panel {
     top: auto;
   }
 }
+
+/* ==========================================================================
+   Conversão dos anúncios (2026-12-11): frase de confiança sob o CTA,
+   botão do WhatsApp reconhecível e aviso de cookies compacto no celular.
+   ========================================================================== */
+.hero-reassure {
+  max-width: 38ch;
+  margin: 0.9rem auto 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.whatsapp-float {
+  background: #1f8f5f;
+}
+
+@media (max-width: 720px) {
+  .cookie-consent {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    border-radius: 1rem;
+  }
+
+  .cookie-consent__actions {
+    gap: 0.35rem;
+  }
+
+  .cookie-consent__actions .button-base {
+    width: auto;
+    min-height: 2.25rem;
+    padding-inline: 0.8rem;
+    font-size: 0.8rem;
+  }
+}
