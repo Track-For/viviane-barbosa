@@ -59,6 +59,24 @@ export function Hero() {
             Atendo online, em português, brasileiros que vivem no exterior e buscam apoio para lidar com
             a saudade, a solidão, a ansiedade ou a adaptação a um novo país
           </p>
+          {/* Confiança na dobra: rosto + CRP ao lado do botão (terapia é escolher a pessoa). */}
+          <div data-hero-meta className="hero-trust">
+            <span className="hero-trust__avatar">
+              <Image
+                src={media.portrait.src}
+                alt="Foto de Viviane Barbosa"
+                width={96}
+                height={96}
+                sizes="48px"
+                placeholder="blur"
+                blurDataURL={media.portrait.blurDataURL}
+              />
+            </span>
+            <p className="hero-reassure">
+              Você fala direto comigo, sem compromisso, e tira suas dúvidas antes de agendar.
+              {crp ? <strong> Viviane Barbosa · {crp}</strong> : null}
+            </p>
+          </div>
           <div data-hero-meta className="hero-actions">
             {/* Anúncio → conversa: o botão principal abre o WhatsApp direto (antes rolava até o fim da página). */}
             <ButtonLink
@@ -73,13 +91,10 @@ export function Hero() {
               Veja como posso te ajudar
             </ButtonLink>
           </div>
-          <p data-hero-meta className="hero-reassure">
-            Você fala direto com a Viviane e tira suas dúvidas antes de agendar.
-          </p>
           <ul data-hero-meta className="hero-chips" aria-label="Sobre o atendimento">
             <li className="glass-panel">Sessões por vídeo</li>
             <li className="glass-panel">No horário do seu fuso</li>
-            {crp ? <li className="glass-panel">{crp}</li> : null}
+            <li className="glass-panel">Atendimento em português</li>
           </ul>
         </div>
       </div>

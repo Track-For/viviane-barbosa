@@ -1,5 +1,10 @@
 export const faqItems = [
   {
+    question: "Posso tirar dúvidas antes de agendar?",
+    answer:
+      "Pode. Você chama no WhatsApp, fala direto com a Viviane e tira suas dúvidas sobre horários, valores e como funciona, sem compromisso.",
+  },
+  {
     question: "Como funcionam os encontros para quem vive fora do Brasil?",
     answer:
       "Os encontros acontecem por videochamada, em português. Os horários são combinados de acordo com o seu fuso.",
@@ -17,6 +22,6 @@ export const faqItems = [
   {
     question: "Como consultar valores e agendar minha consulta?",
     answer:
-      "Entre em contato pelo formulário ou pelo WhatsApp para consultar valores e receber as instruções de pagamento. O agendamento é feito após a confirmação do Pix.",
+      "Chame no WhatsApp ou use o formulário para consultar valores e receber as instruções de pagamento. O agendamento é feito após a confirmação do Pix.",
   },
 ] as const;
