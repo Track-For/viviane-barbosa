@@ -1,3 +1,4 @@
+import { faqItems } from "@/data/faq";
 import { media } from "@/data/media";
 import { profile, profileLinks } from "@/data/profile";
 import { getConfiguredValue, getInstagramUrl } from "@/lib/content";
@@ -125,6 +126,16 @@ export function getHomeStructuredData() {
       person,
       organization,
       psychotherapyService,
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/#duvidas`,
+        isPartOf: { "@id": `${siteUrl}/#webpage` },
+        mainEntity: faqItems.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      },
     ],
   };
 }

@@ -5,6 +5,7 @@ import { AttendanceModes } from "@/components/sections/AttendanceModes";
 import { ClarityStrip } from "@/components/sections/ClarityStrip";
 import { CinematicMarquee } from "@/components/sections/CinematicMarquee";
 import { Contact } from "@/components/sections/Contact";
+import { Faq } from "@/components/sections/Faq";
 import { EditorialGallery } from "@/components/sections/EditorialGallery";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { FocusAreas } from "@/components/sections/FocusAreas";
@@ -28,6 +29,7 @@ export default function HomePage() {
         <ShaderStory />
         <AttendanceModes />
         <Process />
+        <Faq />
         <Contact />
         <EditorialGallery />
         <Approach />
